@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MiChileTrabaja · Empleos, servicios y talento en Chile</title>
+<meta name="description" content="Publica ofertas de empleo, ofrece tus servicios y encuentra talento en todo Chile. Publicar es gratis.">
+<meta name="theme-color" content="#0B4DBB">
+<style>
+:root{--b:#0B4DBB;--t:#14B8A6;--bg:#fff;--g:#F1F5F9;--tx:#0B1F44;--c:#fff;--bd:#E2E8F0;--er:#B91C1C;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--b:#3F7DF0;--bg:#0B1220;--g:#111B2E;--tx:#E6EDF8;--c:#16213A;--bd:#26344F;--er:#FCA5A5;color-scheme:dark}}
+html{scroll-padding-top:70px}*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+header{position:sticky;top:0;z-index:9;background:var(--c);border-bottom:1px solid var(--bd)}
+.w{max-width:1100px;margin:auto;padding:16px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;color:var(--b);text-decoration:none}.logo i{color:var(--t);font-style:normal}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav a{padding:6px 12px;border-radius:99px;color:var(--tx);text-decoration:none;white-space:nowrap}
+nav a.on{background:var(--b);color:#fff}
+.btn{border:0;border-radius:99px;padding:9px 18px;background:var(--b);color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:none;color:var(--b);border:1.5px solid var(--b)}.btn.t{background:var(--t);color:#04312C}
+.btn.o.on{background:var(--b);color:#fff}.btn.r{background:none;color:var(--er);border:1.5px solid var(--er)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0B4DBB,#14B8A6);color:#fff;border-radius:24px;padding:44px 26px}
+.hero>div{position:relative}
+.hero>#hi{position:absolute;inset:0}
+#hi img{width:100%;height:100%;object-fit:cover;opacity:.3}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px);line-height:1.15}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:18px;padding:16px;color:inherit;text-decoration:none;display:block}
+a.card:hover{border-color:var(--b)}
+.card h3{margin:.2em 0}
+.ph{width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
+.tile{height:100px;border-radius:12px;margin-bottom:10px;display:flex;align-items:flex-end;padding:8px;color:#fff;font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--g);margin:2px 2px 2px 0}
+.tag.d{background:#FEF3C7;color:#92400E}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.f .btn{padding:6px 14px}
+input,select,textarea{font:inherit;padding:9px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--c);color:var(--tx);min-width:0}
+textarea{width:100%}
+h2{margin:28px 0 10px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none}
+.ov{position:fixed;inset:0;background:rgba(5,15,40,.6);display:grid;place-items:center;padding:16px;z-index:50}
+.m{background:var(--c);border-radius:22px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.ad{background:var(--g);border:1px dashed var(--bd);border-radius:14px;padding:18px;text-align:center;margin-top:24px}
+.banner{position:relative;border-radius:24px;overflow:hidden;background:var(--g);margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.banner img{width:100%;height:100%;min-height:200px;object-fit:cover}.banner>div{padding:26px}
+.fm label{display:block;font-weight:600;margin-top:10px}.fm label input,.fm label select{display:block;width:100%;margin-top:4px;font-weight:400}
+.fm label.ck{display:flex;gap:8px;font-weight:400;align-items:flex-start}.fm label.ck input{width:auto;margin-top:4px}
+.two{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.er{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}
+.gate{position:fixed;inset:0;z-index:60;overflow:auto;display:grid;place-items:center;padding:16px;background:linear-gradient(120deg,#0B4DBB,#14B8A6)}
+.gate .m{box-shadow:0 20px 60px rgba(0,0,0,.35)}
+body.lock main,body.lock header nav{display:none}
+#to{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:80;font-weight:600}
+[hidden]{display:none!important}
+</style></head><body class="lock">
+<header><div class="w bar"><a class="logo" href="#inicio">Mi<i>Chile</i>Trabaja</a>
+<nav id="nv"><a href="#inicio">Inicio</a><a href="#empleos">Empleos</a><a href="#servicios">Servicios</a><a href="#talentos">Talentos</a><a href="#comunidad">Comunidad</a><a href="#favoritos">Favoritos (<span id="nf">0</span>)</a><a href="#mis">Mi cuenta</a><a href="#admin" id="na" hidden>Moderación</a></nav>
+<div id="ha" class="bar"></div></div></header>
+<main class="w" id="main">
+<section id="inicio">
+<div class="hero"><div id="hi"></div><div><p style="margin:0 0 6px">Una plataforma, infinitas oportunidades</p><h1>Oportunidades para crecer, talento para conectar</h1>
+<p>Encuentra trabajo, ofrece lo que sabes hacer y conecta con personas de todo Chile. Publicar es gratis.</p>
+<form id="hf" class="f" data-f="hs"><input id="hq" placeholder="Cargo, servicio o profesional" style="flex:2"><select id="hr" aria-label="Región"></select><button class="btn t">Buscar</button></form></div></div>
+<div class="grid" style="margin-top:14px">
+<a class="card" href="#empleos"><span id="c1"></span><h3>💼 Buscar empleos</h3>Filtra por región, sueldo, jornada y turnos.</a>
+<a class="card" href="#servicios" data-a="ps"><span id="c2"></span><h3>🛠️ Ofrecer servicios</h3>Publica lo que sabes hacer y recibe clientes.</a>
+<a class="card" href="#talentos"><span id="c3"></span><h3>🌟 Encontrar talento</h3>Explora perfiles profesionales completos.</a></div>
+<h2>Empleos destacados</h2><div id="hj" class="grid"></div>
+<h2>Servicios populares</h2><div id="hv" class="grid"></div>
+<div class="banner"><div id="bi" style="padding:0"></div><div><h2 style="margin-top:0">¿Buscas personal o quieres ofrecer tus servicios?</h2><p>Publica en minutos y sin costo. Tu aviso aparece al instante para quienes entran a la plataforma.</p><div class="f"><button class="btn" data-a="pj">Publicar oferta de empleo</button><button class="btn o" data-a="ps">Ofrecer mi servicio</button></div></div></div>
+<h2>Profesionales recomendados</h2><div id="ht" class="grid"></div>
+<div class="ad">Espacio publicitario · <a href="mailto:?subject=Publicidad%20en%20MiChileTrabaja">Anuncia aquí</a></div></section>
+<section id="empleos" hidden><h2>Empleos</h2>
+<div class="f" id="jf"><input id="fq" placeholder="Cargo, empresa o comuna" style="flex:2" aria-label="Buscar"><select id="fr" aria-label="Región"></select>
+<select id="fm" aria-label="Modalidad"><option value="">Modalidad</option><option>Presencial</option><option>Remoto</option><option>Híbrido</option></select>
+<select id="fj" aria-label="Jornada"><option value="">Jornada / turnos</option><option>Completa</option><option>Part-time</option><option>Turnos</option></select>
+<select id="fs" aria-label="Sueldo mínimo"><option value="0">Sueldo mínimo</option><option value="500000">$500.000 o más</option><option value="800000">$800.000 o más</option><option value="1200000">$1.200.000 o más</option></select>
+<select id="fx" aria-label="Experiencia"><option value="99">Experiencia</option><option value="0">Sin experiencia</option><option value="2">Hasta 2 años</option><option value="5">Hasta 5 años</option></select>
+<button class="btn" data-a="pj">Publicar oferta</button></div>
+<p id="jn" aria-live="polite"></p><div id="jl" class="grid"></div></section>
+<section id="servicios" hidden><h2>Servicios</h2><div class="f"><input id="sq" placeholder="Buscar servicio, prestador o comuna" style="flex:2" aria-label="Buscar servicios"><button class="btn" data-a="ps">Ofrecer mi servicio</button></div><div class="f" id="sc"></div><div id="sl" class="grid"></div></section>
+<section id="talentos" hidden><h2>Talentos</h2><div class="f"><button class="btn" data-a="pt">Crear mi perfil de talento</button></div><div class="f" id="tc"></div><div id="tl" class="grid"></div></section>
+<section id="comunidad" hidden><h2>Comunidad</h2><textarea id="cp" rows="2" maxlength="500" placeholder="Comparte algo con la comunidad"></textarea><p><button class="btn" data-a="cp">Publicar</button></p><div id="cl" class="grid"></div></section>
+<section id="favoritos" hidden><h2>Mis favoritos</h2><div id="fv" class="grid"></div></section>
+<section id="mis" hidden><h2>Mis publicaciones</h2><div class="f"><button class="btn" data-a="pj">Publicar oferta</button><button class="btn o" data-a="ps">Ofrecer servicio</button></div><div id="ml" class="grid"></div><h2>Mis postulaciones y solicitudes</h2><div id="mp" class="grid"></div></section>
+<section id="admin" hidden><h2>Moderación</h2><p>Revisa cada aviso antes de que se publique. Rechaza lo ilegal, engañoso o que cobre por postular.</p><div id="al" class="grid"></div></section>
+<footer style="margin:32px 0 8px;font-size:13px;opacity:.8"><b>MiChileTrabaja</b> · Los avisos son responsabilidad de quien los publica; verifica siempre a la empresa o prestador antes de entregar datos o dinero. Ninguna oferta legítima cobra por postular. Cada aviso se revisa antes de publicarse. Los contenidos marcados como «Ejemplo» son solo una guía.</footer>
+</main>
+<div class="gate" id="gate"><div class="m" id="gb"></div></div>
+<div class="ov" id="mo" hidden role="dialog" aria-modal="true"><div class="m" id="mb"></div></div>
+<div id="to" hidden role="status"></div>
+<script>
+/* ===== Fotos: rutas de tu sitio en Netlify. Vacío = degradado. ===== */
+const IMG={hero:"/img/hero.jpg",pub:"/img/publicar.jpg",c1:"",c2:"",c3:""};
+const $=s=>document.querySelector(s),L=(a,f)=>a.map(f).join(""),
+esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),
+ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},
+clp=n=>"$"+Number(n).toLocaleString("es-CL"),fd=t=>new Date(t).toLocaleDateString("es-CL"),
+hue=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%360,
+gr=s=>`linear-gradient(135deg,hsl(${hue(s)},65%,38%),hsl(${(hue(s)+50)%360},70%,50%))`,
+ini=n=>String(n).split(" ").slice(0,2).map(w=>w[0]).join(""),
+im=(u,alt,cls)=>u?`<img class="${cls}" src="${esc(u)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">`:"";
+let tm;const toast=m=>{const t=$("#to");t.textContent=m;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,3200)};
+const R=["Arica y Parinacota","Tarapacá","Antofagasta","Atacama","Coquimbo","Valparaíso","Metropolitana","O'Higgins","Maule","Ñuble","Biobío","La Araucanía","Los Ríos","Los Lagos","Aysén","Magallanes"];
+const CAT=["Construcción","Electricidad","Gasfitería","Pintura","Carpintería","Soldadura","Diseño","Fotografía","Belleza","Asesorías","Tecnología","Servicios profesionales","Otro"];
+const TY={j:"Oferta",s:"Servicio",t:"Perfil de talento",c:"Comunidad"};
+/* Ejemplos para guiar a quien publica. Todo lo demás lo ponen las personas. */
+const EX=[
+{id:"x1",ty:"j",ex:1,t:"Maestro pintor",e:"Nombre de tu empresa",c:"Tu comuna",r:"Coquimbo",s:700000,j:"Completa",m:"Presencial",x:1,d:"Ejemplo de cómo publicar una oferta: cuenta qué trabajo harás, horarios, requisitos y qué ofreces. Nunca pidas dinero a quien postula."},
+{id:"x2",ty:"s",ex:1,k:"Gasfitería",t:"Reparación de filtraciones",e:"Tu nombre o negocio",c:"Tu comuna",p:"Desde $20.000",d:"Ejemplo de cómo ofrecer un servicio: describe qué haces, en qué comunas trabajas y cómo contactarte. Agrega una foto de un trabajo tuyo."},
+{id:"x3",ty:"t",ex:1,by:"Tu nombre",t:"Electricista certificado",k:"Electricidad",c:"Tu comuna",b:"Ejemplo de perfil de talento: cuenta tu experiencia, qué sabes hacer y dónde has trabajado.",sk:"Instalaciones, Tableros, SEC clase D"},
+{id:"x4",ty:"c",ex:1,by:"Ejemplo",t:"¿Alguien recomienda un buen gasfíter en Ovalle? (Ejemplo de mensaje para la comunidad)"}];
+
+/* ===== Servidor ===== */
+let T=localStorage.getItem("mct_t")||"",me=null,D={posts:[],mine:[],pend:[]},AP=[],FV=new Set(),cs="",ct="";
+async function api(a,d={}){let r;try{r=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json",...(T?{Authorization:"Bearer "+T}:{})},body:JSON.stringify({a,...d})})}catch{throw Error("Sin conexión con el servidor.")}
+const j=await r.json().catch(()=>({}));if(r.status==401&&T&&a!="log"){A.out();throw Error(j.e||"Sesión vencida.")}if(!r.ok)throw Error(j.e||"Error del servidor.");return j}
+async function load(){try{const[d,a]=await Promise.all([api("list"),api("myapps")]);D=d;AP=a.apps;draw()}catch(e){toast(e.message)}}
+const by=ty=>[...D.posts.filter(p=>p.ty==ty),...EX.filter(p=>p.ty==ty)];
+const fp=id=>[...D.posts,...D.mine,...D.pend,...EX].find(p=>p.id==id);
+function rutOk(r){r=String(r).replace(/[^0-9kK]/g,"").toUpperCase();if(r.length<8||r.length>9)return null;const b=r.slice(0,-1),d=r.slice(-1);let s=0,m=2;for(let i=b.length-1;i>=0;i--){s+=b[i]*m;m=m==7?2:m+1}const e=11-s%11;return(e==11?"0":e==10?"K":""+e)==d&&!/^(\d)\1+$/.test(b)?b+"-"+d:null}
+
+/* ===== Acceso ===== */
+const er=(f,m)=>{const e=f.querySelector(".er");if(e)e.textContent=m};
+const fld=(l,n,t="text",x="")=>`<label>${l}<input name="${n}" type="${t}" ${x}></label>`;
+function gate(mode="log"){$("#gb").innerHTML=`<h2 style="margin-top:0">Mi<span style="color:var(--t)">Chile</span>Trabaja</h2>
+<div class="f"><button class="btn ${mode=="log"?"":"o"}" data-a="g1">Iniciar sesión</button><button class="btn ${mode=="reg"?"":"o"}" data-a="g2">Crear cuenta</button></div>
+<p>Para entrar y publicar necesitas una cuenta con tu RUT (DNI chileno). Así cada persona tiene una sola cuenta y los avisos son más confiables. Tu RUT y tu clave se guardan cifrados, nunca en texto plano.</p>
+<form class="fm" data-f="${mode}" novalidate>${mode=="reg"?fld("Nombre completo","n","text",'required maxlength=80 autocomplete=name'):""}
+${fld("RUT","rut","text",'required placeholder="12.345.678-5" autocomplete=off')}
+${mode=="reg"?fld("Correo","em","email",'required maxlength=100 autocomplete=email'):""}
+${fld("Contraseña","pw","password",`required minlength=8 autocomplete=${mode=="reg"?"new-password":"current-password"}`)}
+${mode=="reg"?fld("Repite la contraseña","pw2","password",'required autocomplete=new-password')+'<label class="ck"><input type="checkbox" name="ok"> Acepto que MiChileTrabaja use mi RUT solo para verificar mi cuenta.</label>':""}
+<p class="er" role="alert"></p><button class="btn">${mode=="reg"?"Crear cuenta y entrar":"Entrar"}</button></form>`}
+async function enter(r){T=r.t||T;localStorage.setItem("mct_t",T);me=r.u;FV=new Set(ld("mct_f_"+me.id,[]));document.body.classList.remove("lock");$("#gate").hidden=true;head();route();load()}
+function head(){$("#ha").innerHTML=me?`<span class="tag">Hola, ${esc(me.n.split(" ")[0])}</span><button class="btn" data-a="pub">Publicar</button><button class="btn o" data-a="out">Salir</button>`:"";$("#na").hidden=!(me&&me.adm)}
+
+/* ===== Tarjetas ===== */
+const lab=p=>p.ex?'<span class="tag d">Ejemplo</span>':`<span class="tag">Publicado por ${esc(p.by)}</span>`;
+const stT=p=>p.st=="aprobado"?'<span class="tag">✅ Publicado</span>':p.st=="rechazado"?`<span class="tag d">❌ Rechazado: ${esc(p.why||"sin motivo")}</span>`:'<span class="tag d">⏳ En revisión</span>';
+const star=id=>`<button class="btn o" data-a="tg" data-i="${id}" aria-label="Guardar">${FV.has(id)?"★":"☆"}</button>`;
+const cut=(s,n=150)=>esc(String(s).slice(0,n))+(String(s).length>n?"…":"");
+const jc=j=>`<article class="card">${im(j.ph,j.t,"ph")}${lab(j)}<h3>${esc(j.t)}</h3><b>${esc(j.e)}</b><br>📍 ${esc(j.c)}, ${esc(j.r)}<br><b>${clp(j.s)}</b> · ${esc(j.j)} · ${esc(j.m)} · ${j.x?j.x+" años de experiencia":"Sin experiencia"}<p>${cut(j.d)}</p><div class="f"><button class="btn o" data-a="jd" data-i="${j.id}">Ver oferta</button><button class="btn" data-a="ap" data-i="${j.id}">Postular gratis</button>${star(j.id)}</div></article>`;
+const sc=s=>`<article class="card">${s.ph?im(s.ph,s.t,"ph"):`<div class="tile" style="background:${gr(s.k)}">${esc(s.k)}</div>`}${lab(s)}<h3>${esc(s.t)}</h3><b>${esc(s.e)}</b> · 📍 ${esc(s.c)}<br>${esc(s.p)}<p>${cut(s.d)}</p><div class="f"><button class="btn o" data-a="sd" data-i="${s.id}">Ver detalle</button><button class="btn" data-a="qt" data-i="${s.id}">Solicitar cotización</button>${star(s.id)}</div></article>`;
+const tc=p=>`<article class="card"><div class="bar">${p.ph?im(p.ph,p.by,"av"):`<div class="av" style="background:${gr(p.by)}">${esc(ini(p.by))}</div>`}<div><h3>${esc(p.t)}</h3>${esc(p.by)}</div></div>${lab(p)}<span class="tag">${esc(p.k)}</span> <span class="tag">📍 ${esc(p.c)}</span><p>${cut(p.b,140)}</p><div class="f"><button class="btn o" data-a="tp" data-i="${p.id}">Ver perfil</button>${star(p.id)}</div></article>`;
+const cc=c=>`<div class="card">${lab(c)}<p style="white-space:pre-wrap">${esc(c.t)}</p>${c.ts?`<span class="tag">${fd(c.ts)}</span>`:""}</div>`;
+const byTy={j:jc,s:sc,t:tc,c:cc};
+const chips=(el,cur,a)=>$(el).innerHTML=L(["Todas",...CAT],c=>`<button class="btn o ${(c=="Todas"?"":c)==cur?"on":""}" data-a="${a}" data-i="${c=="Todas"?"":esc(c)}">${esc(c)}</button>`);
+const empty=(t)=>`<p>${t}</p>`;
+
+function draw(){if(!me)return;
+const q=$("#fq").value.toLowerCase(),rg=$("#fr").value,m=$("#fm").value,jo=$("#fj").value,sm=+$("#fs").value,xm=+$("#fx").value;
+const jl=by("j").filter(j=>(j.e+j.t+j.c).toLowerCase().includes(q)&&(!rg||j.r==rg)&&(!m||j.m==m)&&(!jo||j.j==jo)&&j.s>=sm&&j.x<=xm);
+$("#jn").textContent=jl.length+" ofertas encontradas";$("#jl").innerHTML=L(jl,jc)||empty("No hay ofertas con esos filtros.");
+$("#hj").innerHTML=L(by("j").slice(0,3),jc);$("#hv").innerHTML=L(by("s").slice(0,3),sc);$("#ht").innerHTML=L(by("t").slice(0,3),tc);
+const sq=$("#sq").value.toLowerCase();chips("#sc",cs,"sf");
+$("#sl").innerHTML=L(by("s").filter(s=>(!cs||s.k==cs)&&(s.t+s.e+s.c+s.k).toLowerCase().includes(sq)),sc)||empty("No hay servicios con ese filtro.");
+chips("#tc",ct,"tf2");$("#tl").innerHTML=L(by("t").filter(p=>!ct||p.k==ct),tc);
+$("#cl").innerHTML=L(by("c"),cc);
+$("#fv").innerHTML=L([...FV].map(fp).filter(Boolean),p=>byTy[p.ty](p))||empty("Aún no guardas nada. Usa ☆ en un aviso, servicio o perfil.");
+$("#nf").textContent=FV.size;
+$("#ml").innerHTML=L(D.mine,p=>`<div class="card">${stT(p)}<span class="tag">${TY[p.ty]}</span><h3>${esc(p.t.slice(0,80))}</h3><p>${fd(p.ts)}</p><div class="f">${p.st=="aprobado"&&(p.ty=="j"||p.ty=="s")?`<button class="btn o" data-a="pv" data-i="${p.id}">Ver solicitudes</button>`:""}<button class="btn r" data-a="del" data-i="${p.id}">Eliminar</button></div></div>`)||empty("Todavía no publicas nada. Usa «Publicar» para crear tu primer aviso. Se revisa antes de aparecer en la página.");
+$("#mp").innerHTML=L(AP,a=>{const x=fp(a.to);return`<div class="card"><span class="tag">${fd(a.ts)}</span><h3>${esc(x?x.t:"Aviso eliminado")}</h3><p>${cut(a.m,100)}</p></div>`})||empty("Aún no has postulado ni pedido cotizaciones.");
+$("#na").textContent="Moderación ("+D.pend.length+")";
+$("#al").innerHTML=L(D.pend,p=>`<div class="card">${p.fl&&p.fl.length?`<span class="tag d">⚠ Revisar: ${esc(p.fl.join(", "))}</span>`:""}${p.rep?`<span class="tag d">🚩 ${p.rep} denuncia(s)</span>`:""}<span class="tag">${TY[p.ty]}</span>${im(p.ph,p.t,"ph")}<h3>${esc(p.t)}</h3><b>${esc(p.e||p.k||"")}</b> · ${esc(p.by)}${p.ty=="j"?`<br>${clp(p.s)} · ${esc(p.c)}, ${esc(p.r)}`:""}${p.ct?`<br>Contacto: ${esc(p.ct)}`:""}<p style="white-space:pre-wrap">${esc(p.d||p.b||"")}</p><label>Motivo si rechazas<select data-r>${opt(["Contenido ilegal o engañoso","Cobra por postular o pide dinero","Datos incompletos o falsos","Discriminación u ofensivo","Otro"])}</select></label><div class="f"><button class="btn t" data-a="ok" data-i="${p.id}">Aprobar</button><button class="btn r" data-a="no" data-i="${p.id}">Rechazar</button></div></div>`)||empty("No hay avisos pendientes de revisión.")}
+const V=["inicio","empleos","servicios","talentos","comunidad","favoritos","mis","admin"];
+function route(){if(!me){gate("log");return}let v=location.hash.slice(1);if(!V.includes(v)||(v=="admin"&&!me.adm))v="inicio";V.forEach(x=>$("#"+x).hidden=x!=v);document.querySelectorAll("#nv a").forEach(a=>a.classList.toggle("on",a.hash=="#"+v));scrollTo(0,0);draw();if(v=="mis"||v=="admin")load()}
+
+/* ===== Ventanas y formularios ===== */
+const M=h=>{$("#mo").hidden=false;$("#mb").innerHTML=h+'<p><button class="btn o" data-a="x">Cerrar</button></p>'},X=()=>$("#mo").hidden=true;
+const img2=f=>new Promise(ok=>{const r=new FileReader;r.onload=()=>{const i=new Image;i.onload=()=>{const k=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.6))};i.onerror=()=>ok("");i.src=r.result};r.onerror=()=>ok("");r.readAsDataURL(f)});
+const opt=(a)=>L(a,r=>`<option>${esc(r)}</option>`),sel=(l,n,a)=>`<label>${l}<select name="${n}">${opt(a)}</select></label>`,
+ft='<label>Foto (opcional)<input name="ph" type="file" accept="image/*"></label>',
+nota='<p class="tag d" style="white-space:normal;border-radius:12px;padding:8px 12px">Tu publicación se revisa antes de aparecer. No se aceptan avisos ilegales ni que cobren por postular.</p>',
+tx=(n,p)=>`<label>Descripción<textarea name="${n}" rows="4" maxlength="1500" required placeholder="${p}"></textarea></label>`;
+const A={
+x:X,g1:()=>gate("log"),g2:()=>gate("reg"),
+out:()=>{localStorage.removeItem("mct_t");T="";me=null;D={posts:[],mine:[],pend:[]};FV=new Set();document.body.classList.add("lock");$("#gate").hidden=false;head();gate("log")},
+pub:()=>M(`<h3>¿Qué quieres publicar?</h3><div class="f"><button class="btn" data-a="pj">Oferta de empleo</button><button class="btn t" data-a="ps">Servicio</button><button class="btn o" data-a="pt">Perfil de talento</button><button class="btn o" data-a="cm">Mensaje a la comunidad</button></div>`),
+cm:()=>{X();location.hash="comunidad";setTimeout(()=>$("#cp").focus(),50)},
+pj:()=>M(`<h3>Publicar oferta de empleo</h3><form class="fm" data-f="post" data-t="j">${fld("Cargo","t","text","required maxlength=80")}${fld("Empresa o empleador","e","text","required maxlength=80")}
+<div class="two">${fld("Comuna","c","text","required maxlength=60")}${sel("Región","r",R)}</div><div class="two">${fld("Sueldo líquido mensual (CLP)","s","number","required min=0 max=20000000 step=1000")}${fld("Años de experiencia","x","number","required min=0 max=40 value=0")}</div>
+<div class="two">${sel("Jornada","j",["Completa","Part-time","Turnos"])}${sel("Modalidad","m",["Presencial","Remoto","Híbrido"])}</div>${tx("d","Funciones, requisitos y beneficios")}${ft}${nota}<p class="er" role="alert"></p><button class="btn">Enviar a revisión</button></form>`),
+ps:()=>M(`<h3>Ofrecer mi servicio</h3><form class="fm" data-f="post" data-t="s">${sel("Categoría","k",CAT)}${fld("Título del servicio","t","text","required maxlength=80")}${fld("Tu nombre o negocio","e","text","required maxlength=80")}
+<div class="two">${fld("Comuna","c","text","required maxlength=60")}${fld("Precio referencial","p","text",'maxlength=40 placeholder="Desde $20.000"')}</div>${fld("Contacto (teléfono o correo)","ct","text","required maxlength=80")}${tx("d","Qué haces, dónde y cómo trabajas")}${ft}${nota}<p class="er" role="alert"></p><button class="btn">Enviar a revisión</button></form>`),
+pt:()=>M(`<h3>Crear mi perfil de talento</h3><form class="fm" data-f="post" data-t="t">${fld("Tu oficio o titular","t","text",'required maxlength=80 placeholder="Electricista certificado"')}${sel("Rubro","k",CAT)}${fld("Comuna","c","text","required maxlength=60")}${fld("Habilidades (separadas por coma)","sk","text","maxlength=200")}
+<label>Presentación<textarea name="b" rows="4" maxlength="1500" required placeholder="Tu experiencia y en qué puedes ayudar"></textarea></label>${ft}${nota}<p class="er" role="alert"></p><button class="btn">Enviar a revisión</button></form>`),
+rp:async i=>{try{await api("report",{id:i});X();toast("Gracias. Revisaremos este aviso.")}catch(e){toast(e.message)}},
+jd:i=>{const j=fp(i);if(j)M(`${lab(j)}${im(j.ph,j.t,"ph")}<h2 style="margin-top:6px">${esc(j.t)}</h2><b>${esc(j.e)}</b> · 📍 ${esc(j.c)}, ${esc(j.r)}<p>${clp(j.s)} · ${esc(j.j)} · ${esc(j.m)} · ${j.x?j.x+" años de experiencia":"Sin experiencia"}</p><p style="white-space:pre-wrap">${esc(j.d)}</p><div class="f"><button class="btn" data-a="ap" data-i="${j.id}">Postular gratis</button>${j.ex?"":`<button class="btn r" data-a="rp" data-i="${j.id}">Denunciar aviso</button>`}</div>`)},
+sd:i=>{const s=fp(i);if(s)M(`${lab(s)}${im(s.ph,s.t,"ph")}<h2 style="margin-top:6px">${esc(s.t)}</h2><b>${esc(s.e)}</b> · 📍 ${esc(s.c)} · <span class="tag">${esc(s.k)}</span><p>${esc(s.p)}</p><p style="white-space:pre-wrap">${esc(s.d)}</p>${s.ct?`<p><b>Contacto:</b> ${esc(s.ct)}</p>`:""}<div class="f"><button class="btn" data-a="qt" data-i="${s.id}">Solicitar cotización</button>${s.ex?"":`<button class="btn r" data-a="rp" data-i="${s.id}">Denunciar aviso</button>`}</div>`)},
+tp:i=>{const p=fp(i);if(p)M(`${lab(p)}${im(p.ph,p.by,"ph")}<h2 style="margin-top:6px">${esc(p.t)}</h2><b>${esc(p.by)}</b> · 📍 ${esc(p.c)} · <span class="tag">${esc(p.k)}</span><p style="white-space:pre-wrap">${esc(p.b)}</p>${p.sk?`<h3>Habilidades</h3>${L(p.sk.split(","),x=>`<span class="tag">${esc(x.trim())}</span>`)}`:""}<div class="f">${p.ex?"":`<button class="btn r" data-a="rp" data-i="${p.id}">Denunciar perfil</button>`}</div>`)},
+ap:i=>{const j=fp(i);if(!j)return;if(j.ex)return M("<h3>Esto es un ejemplo</h3><p>Los avisos de ejemplo sirven para guiarte y no reciben postulaciones. Cuando haya ofertas reales podrás postular.</p>");
+M(`<h3>Postular a ${esc(j.t)}</h3><form class="fm" data-f="app" data-t="${j.id}"><label>Nombre<input name="n" value="${esc(me.n)}" required maxlength="80"></label><label>Correo<input name="em" type="email" value="${esc(me.em)}" required maxlength="100"></label><label>Cuéntanos por qué te interesa<textarea name="m" rows="3" maxlength="800" required></textarea></label><p class="er" role="alert"></p><button class="btn">Enviar postulación</button></form>`)},
+qt:i=>{const s=fp(i);if(!s)return;if(s.ex)return A.ap(i);M(`<h3>Cotizar: ${esc(s.t)}</h3><form class="fm" data-f="app" data-t="${s.id}"><label>Nombre<input name="n" value="${esc(me.n)}" required maxlength="80"></label><label>Correo<input name="em" type="email" value="${esc(me.em)}" required maxlength="100"></label><label>¿Qué necesitas?<textarea name="m" rows="3" maxlength="800" required></textarea></label><p class="er" role="alert"></p><button class="btn">Enviar solicitud</button></form>`)},
+pv:async i=>{try{const r=await api("inbox",{id:i});M(`<h3>Solicitudes recibidas</h3>${L(r.apps,a=>`<div class="card" style="margin-bottom:8px"><b>${esc(a.n)}</b> · ${esc(a.em)} <span class="tag">${fd(a.ts)}</span><p style="white-space:pre-wrap">${esc(a.m)}</p></div>`)||"<p>Aún no hay solicitudes.</p>"}`)}catch(e){toast(e.message)}},
+tg:i=>{FV.has(i)?FV.delete(i):FV.add(i);localStorage.setItem("mct_f_"+me.id,JSON.stringify([...FV]));draw()},
+sf:c=>{cs=c;draw()},tf2:c=>{ct=c;draw()},
+cp:async()=>{const t=$("#cp").value.trim();if(t.length<3)return toast("Escribe un mensaje.");try{await api("post",{ty:"c",d:{t}});$("#cp").value="";toast("Enviado a revisión. Aparecerá cuando sea aprobado.");load()}catch(e){toast(e.message)}},
+del:async(i,b)=>{if(!b.dataset.c){b.dataset.c=1;b.textContent="¿Seguro? Toca otra vez";return}try{await api("del",{id:i});toast("Eliminado");load()}catch(e){toast(e.message)}},
+ok:async i=>{try{await api("mod",{id:i,ok:1});toast("Aprobado");load()}catch(e){toast(e.message)}},
+no:async(i,b)=>{try{await api("mod",{id:i,ok:0,why:b.closest(".card").querySelector("[data-r]").value});toast("Rechazado");load()}catch(e){toast(e.message)}}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const f=A[b.dataset.a];if(f){if(b.tagName=="A")e.preventDefault();f(b.dataset.i,b)}});
+addEventListener("keydown",e=>{if(e.key=="Escape")X()});
+$("#mo").addEventListener("click",e=>{if(e.target.id=="mo")X()});
+const F={
+async reg(v,f){if(v.n.trim().length<3)return er(f,"Escribe tu nombre completo.");if(!rutOk(v.rut))return er(f,"El RUT no es válido. Revisa el número y el dígito verificador.");if(!/^\S+@\S+\.\S+$/.test(v.em))return er(f,"Escribe un correo válido.");if(v.pw.length<8)return er(f,"La contraseña debe tener al menos 8 caracteres.");if(v.pw!=v.pw2)return er(f,"Las contraseñas no coinciden.");if(!v.ok)return er(f,"Debes aceptar el uso de tu RUT para verificar tu cuenta.");
+await enter(await api("reg",{n:v.n,rut:v.rut,em:v.em,pw:v.pw}));toast("Cuenta creada. Bienvenido/a")},
+async log(v,f){if(!rutOk(v.rut))return er(f,"El RUT no es válido.");await enter(await api("log",{rut:v.rut,pw:v.pw}))},
+async post(v,f){const d={...v};d.ph=d.ph instanceof File&&d.ph.size?await img2(d.ph):"";await api("post",{ty:f.dataset.t,d});X();toast("Enviado a revisión. Se publicará cuando sea aprobado.");location.hash="mis";load()},
+async app(v,f){await api("apply",{to:f.dataset.t,n:v.n,em:v.em,m:v.m});X();toast("Enviado");load()},
+hs(v){$("#fq").value=v.q||$("#hq").value;$("#fr").value=$("#hr").value;location.hash="empleos";draw()}
+};
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,fn=F[f.dataset.f];if(!fn)return;const b=f.querySelector("button:not([type=button])");if(b)b.disabled=true;try{await fn(Object.fromEntries(new FormData(f)),f)}catch(x){er(f,x.message)}finally{if(b)b.disabled=false}});
+
+/* ===== Inicio ===== */
+$("#hi").innerHTML=im(IMG.hero,"Personas trabajando","");$("#bi").innerHTML=im(IMG.pub,"Emprendedora publicando desde su celular","");
+["c1","c2","c3"].forEach(k=>$("#"+k).innerHTML=im(IMG[k],"","ph"));
+$("#hr").innerHTML='<option value="">Todas las regiones</option>'+opt(R);$("#fr").innerHTML='<option value="">Todas las regiones</option>'+opt(R);
+document.querySelectorAll("#jf input,#jf select,#sq").forEach(e=>e.oninput=draw);
+addEventListener("hashchange",route);
+if(T)api("me").then(r=>enter({u:r.u})).catch(()=>gate("log"));else gate("log");
+</script></body></html>
